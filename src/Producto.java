@@ -3,8 +3,13 @@
  */
 public class Producto {
 
+    /** Nombre del producto. */
     private final String nombre;
+
+    /** Precio del producto en euros. */
     private final double precio;
+
+    /** Categoría del producto. */
     private final String categoria;
 
     /**
