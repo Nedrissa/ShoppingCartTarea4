@@ -126,7 +126,7 @@ public class ShoppingCart {
      */
     public static void main(String[] args) {
 
-        CarritoCompra carrito = new CarritoCompra();
+        ShoppingCart carrito = new ShoppingCart();
 
         carrito.agregarProducto("Teclado", 25.99, "Informática");
         carrito.agregarProducto("Monitor", 199.99, "Informática");
