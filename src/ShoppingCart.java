@@ -1,76 +1,60 @@
 import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * Gestiona los productos de un carrito de la compra.
+ */
 public class ShoppingCart {
 
-    // Listas paralelas para guardar los datos de los productos
-    private ArrayList<String> nombres = new ArrayList<>();
-    private ArrayList<Double> precios = new ArrayList<>();
-    private ArrayList<String> categorias = new ArrayList<>();
+    private final List<Producto> productos = new ArrayList<>();
 
     /**
      * Añade un producto al carrito.
      */
     public void agregarProducto(String nombre, double precio, String categoria) {
         if (nombre != null && categoria != null) {
-            nombres.add(nombre);
-            precios.add(precio);
-            categorias.add(categoria);
+            productos.add(new Producto(nombre, precio, categoria));
         }
     }
 
     /**
-     * Elimina del carrito todos los productos que tengan ese nombre.
+     * Elimina todos los productos que tengan el nombre indicado.
      */
     public void eliminarProductoPorNombre(String nombre) {
         if (nombre == null) {
             return;
         }
 
-        for (int i = 0; i < nombres.size(); i++) {
-            String nombreActual = nombres.get(i);
-            if (nombre.equalsIgnoreCase(nombreActual)) {
-                nombres.remove(i);
-                precios.remove(i);
-                categorias.remove(i);
-                i--;
-            }
-        }
+        productos.removeIf(producto ->
+                nombre.equalsIgnoreCase(producto.getNombre()));
     }
 
     /**
-     * Calcula el precio total de todos los productos del carrito.
+     * Calcula el precio total del carrito.
      */
     public double calcularTotal() {
         double total = 0;
 
-        for (int i = 0; i < precios.size(); i++) {
-            Double precio = precios.get(i);
-            if (precio != null) {
-                total = total + precio;
-            }
+        for (Producto producto : productos) {
+            total = total + producto.getPrecio();
         }
 
         return total;
     }
 
     /**
-     * Calcula el precio total de los productos de una categoría concreta.
+     * Calcula el total de los productos de una categoría.
      */
     public double calcularTotalPorCategoria(String categoriaBuscada) {
-        double total = 0;
-
         if (categoriaBuscada == null) {
             return 0;
         }
 
-        for (int i = 0; i < categorias.size(); i++) {
-            String categoriaActual = categorias.get(i);
-            Double precioActual = precios.get(i);
+        double total = 0;
 
-            if (categoriaActual != null &&
-                    categoriaActual.equalsIgnoreCase(categoriaBuscada)) {
-
-                total = total + precioActual;
+        for (Producto producto : productos) {
+            if (producto.getCategoria().equalsIgnoreCase(categoriaBuscada)) {
+                total = total + producto.getPrecio();
             }
         }
 
@@ -78,19 +62,20 @@ public class ShoppingCart {
     }
 
     /**
-     * Devuelve el índice del producto más caro del carrito.
+     * Devuelve el índice del producto más caro.
      * Si el carrito está vacío, devuelve -1.
      */
     public int buscarIndiceProductoMasCaro() {
-        if (precios.isEmpty()) {
+        if (productos.isEmpty()) {
             return -1;
         }
 
         int indiceMasCaro = 0;
-        double precioMasAlto = precios.get(0);
+        double precioMasAlto = productos.get(0).getPrecio();
 
-        for (int i = 1; i < precios.size(); i++) {
-            Double precioActual = precios.get(i);
+        for (int i = 1; i < productos.size(); i++) {
+            double precioActual = productos.get(i).getPrecio();
+
             if (precioActual > precioMasAlto) {
                 precioMasAlto = precioActual;
                 indiceMasCaro = i;
@@ -106,14 +91,12 @@ public class ShoppingCart {
     public void mostrarTicket() {
         System.out.println("===== CARRITO DE LA COMPRA =====");
 
-        for (int i = 0; i < nombres.size(); i++) {
-            String nombre = nombres.get(i);
-            Double precio = precios.get(i);
-            String categoria = categorias.get(i);
+        for (int i = 0; i < productos.size(); i++) {
+            Producto producto = productos.get(i);
 
-            System.out.println((i + 1) + ". " + nombre
-                    + " - " + precio + " €"
-                    + " (" + categoria + ")");
+            System.out.println((i + 1) + ". " + producto.getNombre()
+                    + " - " + producto.getPrecio() + " €"
+                    + " (" + producto.getCategoria() + ")");
         }
 
         System.out.println("--------------------------------");
@@ -122,10 +105,9 @@ public class ShoppingCart {
     }
 
     /**
-     * Método main de prueba.
+     * Ejecuta un ejemplo de uso del carrito.
      */
     public static void main(String[] args) {
-
         ShoppingCart carrito = new ShoppingCart();
 
         carrito.agregarProducto("Teclado", 25.99, "Informática");
@@ -140,9 +122,11 @@ public class ShoppingCart {
 
         int indiceMasCaro = carrito.buscarIndiceProductoMasCaro();
         if (indiceMasCaro != -1) {
+            Producto producto = carrito.productos.get(indiceMasCaro);
+
             System.out.println("Producto más caro: "
-                    + carrito.nombres.get(indiceMasCaro)
-                    + " (" + carrito.precios.get(indiceMasCaro) + " €)");
+                    + producto.getNombre()
+                    + " (" + producto.getPrecio() + " €)");
         }
 
         System.out.println();
