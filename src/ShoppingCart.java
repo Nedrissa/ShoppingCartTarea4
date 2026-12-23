@@ -89,19 +89,30 @@ public class ShoppingCart {
      * Muestra por pantalla el ticket del carrito.
      */
     public void mostrarTicket() {
-        System.out.println("===== CARRITO DE LA COMPRA =====");
+        mostrarLineaTicket("===== CARRITO DE LA COMPRA =====");
 
         for (int i = 0; i < productos.size(); i++) {
             Producto producto = productos.get(i);
 
-            System.out.println((i + 1) + ". " + producto.getNombre()
+
+            /**
+             * Muestra una línea del ticket con los datos de un producto.
+             *
+             * @param i posición del producto, empezando en cero
+             * @param producto producto que se muestra
+             */
+            mostrarLineaTicket((i + 1) + ". " + producto.getNombre()
                     + " - " + producto.getPrecio() + " €"
                     + " (" + producto.getCategoria() + ")");
         }
 
-        System.out.println("--------------------------------");
-        System.out.println("TOTAL: " + calcularTotal() + " €");
-        System.out.println("================================");
+        mostrarLineaTicket("--------------------------------");
+        mostrarLineaTicket("TOTAL: " + calcularTotal() + " €");
+        mostrarLineaTicket("================================");
+    }
+
+    private static void mostrarLineaTicket(String i) {
+        System.out.println(i);
     }
 
     /**
@@ -118,19 +129,19 @@ public class ShoppingCart {
         carrito.mostrarTicket();
 
         double totalLibros = carrito.calcularTotalPorCategoria("Libros");
-        System.out.println("Total en libros: " + totalLibros + " €");
+        mostrarLineaTicket("Total en libros: " + totalLibros + " €");
 
         int indiceMasCaro = carrito.buscarIndiceProductoMasCaro();
         if (indiceMasCaro != -1) {
             Producto producto = carrito.productos.get(indiceMasCaro);
 
-            System.out.println("Producto más caro: "
+            mostrarLineaTicket("Producto más caro: "
                     + producto.getNombre()
                     + " (" + producto.getPrecio() + " €)");
         }
 
         System.out.println();
-        System.out.println("Eliminando 'Ratón' del carrito...");
+        mostrarLineaTicket("Eliminando 'Ratón' del carrito...");
         carrito.eliminarProductoPorNombre("Ratón");
 
         carrito.mostrarTicket();
